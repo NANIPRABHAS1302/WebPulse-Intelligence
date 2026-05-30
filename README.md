@@ -1,8 +1,8 @@
-##Project Overview
-##Problem Statement
-##Features
-##Architecture
-##Tech Stack
-##Setup Instructions
-##Screenshots
-##Future Improvements
+Project Overview
+Problem Statement
+Features
+Architecture
+Tech Stack
+Setup Instruction
+Screenshots
+Future Improvements
