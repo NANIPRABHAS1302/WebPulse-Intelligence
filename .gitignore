@@ -1,0 +1,27 @@
+# Environment Variables
+.env
+*.env
+backend/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Databases
+*.db
+*.sqlite3
+
+# Node.js
+node_modules/
+
+# Build Files
+dist/
+build/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log

@@ -1,0 +1,198 @@
+/* ============================================================
+   WebPulse Intelligence — Global Styles
+   ============================================================
+   TailwindCSS base + custom CSS for dark enterprise theme,
+   glassmorphism effects, and micro-animations.
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------
+   CSS Custom Properties (Design Tokens)
+   --------------------------------------------------------------- */
+:root {
+  --color-bg-primary: #080d1f;
+  --color-bg-secondary: #0d1530;
+  --color-bg-card: rgba(22, 33, 62, 0.6);
+  --color-bg-card-hover: rgba(30, 43, 72, 0.8);
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-hover: rgba(20, 128, 255, 0.3);
+  --color-text-primary: #e8eaed;
+  --color-text-secondary: #959dab;
+  --color-text-muted: #6b778a;
+  --color-accent: #1480ff;
+  --color-accent-glow: rgba(20, 128, 255, 0.15);
+  --glass-bg: rgba(13, 21, 48, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------------------------------------------------------
+   Base Styles
+   --------------------------------------------------------------- */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(20, 128, 255, 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(20, 128, 255, 0.5);
+  }
+}
+
+/* ---------------------------------------------------------------
+   Component Styles
+   --------------------------------------------------------------- */
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply rounded-xl border transition-all duration-300;
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .glass-card:hover {
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-card-hover);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #1480ff 0%, #00d4ff 50%, #a855f7 100%);
+  }
+
+  /* Accent button */
+  .btn-accent {
+    @apply px-6 py-3 rounded-lg font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #1480ff, #005dd4);
+    box-shadow: 0 4px 15px rgba(20, 128, 255, 0.3);
+  }
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(20, 128, 255, 0.4);
+  }
+  .btn-accent:active {
+    transform: translateY(0);
+  }
+  .btn-accent:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 border;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-primary);
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--color-border-hover);
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border text-white placeholder-gray-500 transition-all duration-300 outline-none;
+    background: rgba(13, 21, 48, 0.8);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .input-field:focus {
+    border-color: #1480ff;
+    box-shadow: 0 0 0 3px rgba(20, 128, 255, 0.15);
+  }
+
+  /* Status badge */
+  .badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider;
+  }
+  .badge-blue {
+    @apply badge;
+    background: rgba(20, 128, 255, 0.15);
+    color: #5ca6ff;
+  }
+  .badge-green {
+    @apply badge;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+  }
+  .badge-amber {
+    @apply badge;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+  }
+  .badge-rose {
+    @apply badge;
+    background: rgba(244, 63, 94, 0.15);
+    color: #fb7185;
+  }
+  .badge-purple {
+    @apply badge;
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+  }
+
+  /* Shimmer loading animation */
+  .shimmer {
+    @apply animate-shimmer;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Grid background pattern */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Utility Classes
+   --------------------------------------------------------------- */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
